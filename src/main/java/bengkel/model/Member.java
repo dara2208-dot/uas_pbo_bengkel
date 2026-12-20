@@ -10,7 +10,9 @@ public class Member extends Pelanggan {
         setNoMember(noMember);
     }
 
+    @Override
     public String getNoMember() { return noMember; }
+
     public void setNoMember(String noMember) {
         if (noMember == null || noMember.trim().isEmpty()) {
             throw new IllegalArgumentException("No member tidak boleh kosong");
@@ -20,4 +22,7 @@ public class Member extends Pelanggan {
 
     @Override
     public double getDiskon() { return 0.10; }
+
+    @Override
+    public String getJenis() { return "MEMBER"; }
 }

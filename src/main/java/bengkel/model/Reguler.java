@@ -9,4 +9,7 @@ public class Reguler extends Pelanggan {
 
     @Override
     public double getDiskon() { return 0.0; }
+
+    @Override
+    public String getJenis() { return "REGULER"; }
 }

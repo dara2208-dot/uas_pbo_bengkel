@@ -35,6 +35,12 @@ public abstract class Pelanggan {
     // Diskon 0.0 sampai 1.0, ditentukan oleh subclass
     public abstract double getDiskon();
 
+    // Jenis pelanggan untuk kolom "jenis" di database
+    public abstract String getJenis();
+
+    // Reguler tidak punya no member, Member meng-override method ini
+    public String getNoMember() { return null; }
+
     // Overloading: nama sama, parameter berbeda
     public String info() {
         return info(" - ");
