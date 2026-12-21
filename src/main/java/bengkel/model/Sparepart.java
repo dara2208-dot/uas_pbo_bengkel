@@ -14,4 +14,7 @@ public class Sparepart extends ItemServis {
 
     @Override
     public boolean isMengurangiStok() { return true; }
+
+    @Override
+    public String getJenis() { return "SPAREPART"; }
 }

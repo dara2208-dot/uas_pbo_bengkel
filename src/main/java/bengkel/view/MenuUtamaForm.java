@@ -35,7 +35,7 @@ public class MenuUtamaForm extends JFrame {
         menu.add(btnLaporan);
 
         btnPelanggan.addActionListener(e -> new PelangganForm().setVisible(true));
-        btnItem.addActionListener(e -> belumTersedia());
+        btnItem.addActionListener(e -> new ItemServisForm().setVisible(true));
         btnServis.addActionListener(e -> belumTersedia());
         btnLaporan.addActionListener(e -> belumTersedia());
         btnLogout.addActionListener(e -> {

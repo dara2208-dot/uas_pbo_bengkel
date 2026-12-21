@@ -49,4 +49,7 @@ public abstract class ItemServis {
 
     public abstract double hitungBiaya(int jumlah);
     public abstract boolean isMengurangiStok();
+
+    // Jenis item untuk kolom "jenis" di database
+    public abstract String getJenis();
 }

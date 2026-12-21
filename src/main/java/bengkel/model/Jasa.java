@@ -14,4 +14,7 @@ public class Jasa extends ItemServis {
 
     @Override
     public boolean isMengurangiStok() { return false; }
+
+    @Override
+    public String getJenis() { return "JASA"; }
 }
