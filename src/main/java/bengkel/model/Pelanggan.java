@@ -49,4 +49,9 @@ public abstract class Pelanggan {
     public String info(String pemisah) {
         return nama + pemisah + noHp;
     }
+
+    @Override
+    public String toString() {
+        return nama + " (" + getJenis() + ")";
+    }
 }

@@ -52,4 +52,9 @@ public abstract class ItemServis {
 
     // Jenis item untuk kolom "jenis" di database
     public abstract String getJenis();
+
+    @Override
+    public String toString() {
+        return kode + " - " + nama + (isMengurangiStok() ? " (stok " + stok + ")" : "");
+    }
 }

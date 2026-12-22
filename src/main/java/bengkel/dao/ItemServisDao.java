@@ -100,7 +100,7 @@ public class ItemServisDao implements Dao<ItemServis> {
     }
 
     // Mengubah satu baris tabel menjadi objek Jasa atau Sparepart
-    private ItemServis petakan(ResultSet rs) throws SQLException {
+    static ItemServis petakan(ResultSet rs) throws SQLException {
         ItemServis i = "SPAREPART".equals(rs.getString("jenis")) ? new Sparepart() : new Jasa();
         i.setKode(rs.getString("kode"));
         i.setNama(rs.getString("nama"));
