@@ -84,7 +84,7 @@ public class PelangganDao implements Dao<Pelanggan> {
     }
 
     // Mengubah satu baris tabel menjadi objek Reguler atau Member
-    private Pelanggan petakan(ResultSet rs) throws SQLException {
+    static Pelanggan petakan(ResultSet rs) throws SQLException {
         Pelanggan p;
         if ("MEMBER".equals(rs.getString("jenis"))) {
             Member m = new Member();

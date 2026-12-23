@@ -3,6 +3,9 @@ package bengkel.dao;
 import bengkel.model.DetailServis;
 import bengkel.model.ItemServis;
 import bengkel.model.Servis;
+import bengkel.model.Pelanggan;
+import bengkel.model.Petugas;
+import bengkel.util.Koneksi;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -119,5 +122,37 @@ public class ServisDao {
             }
         }
         return hasil;
+    }
+
+        // Satu servis lengkap: pelanggan, petugas, dan semua detail (untuk nota)
+    public Servis cariByNo(String no) throws SQLException {
+        String sql = "SELECT s.`no`, s.tanggal, s.status, "
+                   + "p.id, p.nama, p.no_hp, p.jenis, p.no_member, "
+                   + "t.id AS id_petugas, t.nama AS nama_petugas "
+                   + "FROM servis s "
+                   + "JOIN pelanggan p ON p.id = s.id_pelanggan "
+                   + "JOIN petugas t ON t.id = s.id_petugas "
+                   + "WHERE s.`no` = ?";
+        try (Connection c = Koneksi.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, no);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                Pelanggan pelanggan = PelangganDao.petakan(rs);
+                Petugas petugas = new Petugas();
+                petugas.setId(rs.getInt("id_petugas"));
+                petugas.setNama(rs.getString("nama_petugas"));
+
+                Servis s = new Servis(rs.getString("no"), rs.getDate("tanggal").toLocalDate(),
+                        pelanggan, petugas);
+                s.setStatus(rs.getString("status"));
+                for (DetailServis d : ambilDetail(c, no)) {
+                    s.tambahDetail(d);
+                }
+                return s;
+            }
+        }
     }
 }
